@@ -1,0 +1,199 @@
+@model IEnumerable<Providence_Clinic_App.Models.Medicine>
+
+
+@* --- Alerts Section --- *@
+<div class="container mt-3">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-4" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm rounded-4" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+</div>
+
+@* --- Header Section --- *@
+<section class="py-5" style="background: linear-gradient(135deg, #198754 0%, #0d503c 100%);">
+    <div class="container text-center text-white py-4">
+        <h1 class="display-4 fw-bold animate__animated animate__fadeInDown">Smart Pharmacy</h1>
+        <p class="lead opacity-75">Verified medical database categorization.</p>
+    </div>
+</section>
+
+@* --- Search & Filter --- *@
+<div class="container mt-n4">
+    <div class="card border-0 shadow-lg p-4 rounded-4">
+        <div class="row g-3">
+            <div class="col-md-6 col-12">
+                <label class="form-label small fw-bold text-muted">SEARCH BY NAME OR CODE</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0"><i class="fas fa-pills text-success"></i></span>
+                    <input type="text" id="medSearch" class="form-control bg-light border-0"
+                           placeholder="Ex: PAN-102...">
+                </div>
+            </div>
+            <div class="col-md-4 col-8">
+                <label class="form-label small fw-bold text-muted">CATEGORY</label>
+                <select id="catFilter" class="form-select bg-light border-0">
+                    <option value="">All Categories</option>
+                    <option>Tablet</option>
+                    <option>Syrup</option>
+                    <option>Injection</option>
+                    <option>Machine</option>
+                </select>
+            </div>
+            <div class="col-md-2 col-4 d-flex align-items-end">
+                <span class="badge bg-success w-100 py-3 rounded-3 text-white">Total: @Model.Count()</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="container py-5">
+    @* --- Desktop View: Table --- *@
+    <div class="table-responsive shadow-sm rounded-4 d-none d-md-block">
+        <table class="table table-hover align-middle bg-white mb-0">
+            <thead class="bg-light text-dark">
+                <tr>
+                    <th class="ps-4 py-3">CODE</th>
+                    <th class="py-3">NAME</th>
+                    <th class="py-3">CATEGORY</th>
+                    <th class="py-3">PRICE</th>
+                    <th class="py-3">STOCK</th>
+                    <th class="py-3 text-end pe-4">ACTION</th>
+                </tr>
+            </thead>
+            <tbody id="medTableBody">
+                @foreach (var item in Model)
+                {
+                    <tr class="med-row" data-category="@item.Category">
+                        <td class="ps-4">
+                            <span
+                            class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold">@item.MedCode</span>
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark med-name">@item.MedName</div>
+                        </td>
+                        <td>
+                            @if (item.Category?.ToLower() == "tablet")
+                            {
+                                <i class="fas fa-pills me-2 text-primary"></i>
+                                <span>Tablet</span>
+                            }
+                            else if (item.Category?.ToLower() == "syrup")
+                            {
+                                <i class="fas fa-prescription-bottle me-2 text-warning"></i>
+                                <span>Syrup</span>
+                            }
+                            else if (item.Category?.ToLower() == "injection")
+                            {
+                                <i class="fas fa-syringe me-2 text-danger"></i>
+                                <span>Injection</span>
+                            }
+                            else if (item.Category?.ToLower() == "machine")
+                            {
+                                <i class="fas fa-microchip me-2 text-info"></i>
+                                <span>Machine</span>
+                            }
+                            else
+                            {
+                                <i class="fas fa-capsules me-2 text-muted"></i>
+                                <span>@item.Category</span>
+                            }
+                        </td>
+                        <td>$ @item.Price</td>
+                        <td>
+                            @if (item.StockQuantity > 0)
+                            {
+                                <span class="text-success small fw-bold"><i class="fas fa-check-circle me-1"></i> In Stock
+                                    (@item.StockQuantity)</span>
+                                }
+                            else
+                                {
+                                    <span class="text-danger small fw-bold"><i class="fas fa-times-circle me-1"></i> Out of
+                                        Stock</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form asp-action="PlaceOrder" asp-controller="Medicines" method="post">
+                                        <input type="hidden" name="medId" value="@item.MedId" />
+                                        <button type="submit" class="btn btn-outline-success btn-sm rounded-pill px-3"
+                                            @(item.StockQuantity <= 0 ? "disabled" : "")>
+                                            Order Now
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @* --- Mobile View: Cards --- *@
+            <div class="d-md-none" id="mobileCards">
+                @foreach (var item in Model)
+                {
+                    <div class="card border-0 shadow-sm mb-3 p-3 rounded-4 border-start border-4 @(item.StockQuantity > 0 ? "border-success" : "border-danger") med-row"
+                         data-category="@item.Category">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success-subtle text-success">@item.MedCode</span>
+                            @if (item.StockQuantity > 0)
+                            {
+                                <span class="text-success fw-bold small">In Stock</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold small">Out of Stock</span>
+                            }
+                        </div>
+                        <h5 class="fw-bold mb-1 med-name">@item.MedName</h5>
+                        <p class="text-muted small mb-1">Category: @item.Category</p>
+                        <p class="fw-bold text-success mb-3">Price: $ @item.Price</p>
+
+                        @* Mobile Order Form Fix *@
+                        <form asp-action="PlaceOrder" asp-controller="Medicines" method="post">
+                            <input type="hidden" name="medId" value="@item.MedId" />
+                            <button type="submit"
+                                    class="btn @(item.StockQuantity > 0 ? "btn-success" : "btn-secondary disabled") w-100 rounded-pill">
+                                @(item.StockQuantity > 0 ? "Order Now" : "Out of Stock")
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <script>
+            const medSearch = document.getElementById('medSearch');
+            const catFilter = document.getElementById('catFilter');
+            const rows = document.querySelectorAll('.med-row');
+
+            function filterMedicines() {
+                let searchValue = medSearch.value.toLowerCase();
+                let catValue = catFilter.value.toLowerCase();
+
+                rows.forEach(row => {
+                    let name = row.querySelector('.med-name').innerText.toLowerCase();
+                    let category = (row.getAttribute('data-category') || "").toLowerCase();
+
+                    let matchesSearch = name.includes(searchValue);
+                    let matchesCat = catValue === "" || category === catValue;
+
+                    if (matchesSearch && matchesCat) {
+                        row.style.setProperty('display', '', 'important');
+                    } else {
+                        row.style.setProperty('display', 'none', 'important');
+                    }
+                });
+            }
+
+            medSearch.addEventListener('keyup', filterMedicines);
+            catFilter.addEventListener('change', filterMedicines);
+        </script>

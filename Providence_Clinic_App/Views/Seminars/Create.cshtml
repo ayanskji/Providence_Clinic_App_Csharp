@@ -1,0 +1,42 @@
+@model Providence_Clinic_App.Models.Seminar
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Schedule Seminar";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+            <h4 class="fw-bold mb-4">New Seminar Details</h4>
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Seminar Title</label>
+                    <input asp-for="Title" class="form-control" placeholder="e.g. Modern Lab Techniques" required />
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Speaker Name</label>
+                        <input asp-for="Speaker" class="form-control" placeholder="Dr. Zyan" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Date & Time</label>
+                        <input asp-for="SeminarDate" type="datetime-local" class="form-control" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Venue</label>
+                    <input asp-for="Venue" class="form-control" placeholder="Main Conference Hall" />
+                </div>
+                <div class="mb-3 form-check">
+                    <input asp-for="IsComputerized" type="checkbox" class="form-check-input" id="compCheck">
+                        <label class="form-check-label" for="compCheck">Is Computerized?</label>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary px-4 text-white">Save Seminar</button>
+                        <a asp-action="Index" class="btn btn-light px-4 ms-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>

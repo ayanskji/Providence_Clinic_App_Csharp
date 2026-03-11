@@ -1,0 +1,36 @@
+@model Providence_Clinic_App.Models.Apparatus
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Apparatus";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+            <h4 class="fw-bold mb-4">Add New Lab Equipment</h4>
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Apparatus Code</label>
+                    <input asp-for="AppCode" class="form-control" placeholder="e.g. LB-101" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Equipment Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Microscope" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Status</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Active">Active</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Broken">Broken</option>
+                    </select>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Save Equipment</button>
+                    <a asp-action="Index" class="btn btn-light px-4 ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

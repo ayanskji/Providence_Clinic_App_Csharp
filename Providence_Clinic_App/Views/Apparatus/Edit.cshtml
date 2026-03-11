@@ -1,0 +1,59 @@
+@model Providence_Clinic_App.Models.Apparatus
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Apparatus";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+            <div class="d-flex align-items-center mb-4">
+                <a asp-action="Index" class="btn btn-sm btn-light me-3">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h4 class="fw-bold mb-0">Update Equipment Details</h4>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                @* Sabse zaroori: Hidden ID taaki update sahi row par ho *@
+                <input type="hidden" asp-for="AppId" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Apparatus Code</label>
+                    <input asp-for="AppCode" class="form-control bg-light" readonly />
+                    <small class="text-muted">Code change nahi kiya ja sakta.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Equipment Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Microscope" required />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Status</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Active">Active</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Broken">Broken</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger small"></span>
+                </div>
+
+                <div class="mt-4 d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-action="Index" class="btn btn-light px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i> Update Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

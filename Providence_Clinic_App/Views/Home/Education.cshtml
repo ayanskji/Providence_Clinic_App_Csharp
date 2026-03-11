@@ -1,0 +1,87 @@
+@model IEnumerable<Providence_Clinic_App.Models.Seminar>
+
+@{
+    ViewData["Title"] = "Education & Training - Providence Clinic";
+}
+<section class="py-5" style="background: linear-gradient(135deg, #ffc107 0%, #ff8800 100%);">
+    <div class="container text-center text-dark py-4">
+        <h1 class="display-4 fw-bold animate__animated animate__fadeInDown">Medical Education</h1>
+        <p class="lead fw-bold opacity-75">Computerized Seminars & Practical Training Sessions for Professionals.</p>
+    </div>
+</section>
+
+<div class="container mt-n4">
+    <div class="row g-3 justify-content-center">
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-lg text-center p-3 rounded-4">
+                <h3 class="fw-bold text-warning mb-0">50+</h3>
+                <small class="text-muted fw-bold">Active Students</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-lg text-center p-3 rounded-4">
+                <h3 class="fw-bold text-warning mb-0">12</h3>
+                <small class="text-muted fw-bold">Expert Lecturers</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Scheduled <span class="text-warning">Activities</span></h2>
+        <span class="badge bg-dark rounded-pill px-3">Current Sessions</span>
+    </div>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                        <div class="row g-0 h-100">
+                            @* Date Box: Dynamic Date *@
+                            <div
+                                class="col-4 @(item.IsComputerized == true ? "bg-primary" : "bg-warning") d-flex align-items-center justify-content-center text-white flex-column">
+                                <h2 class="fw-bold mb-0">@item.SeminarDate?.ToString("dd")</h2>
+                                <small class="fw-bold text-uppercase">@item.SeminarDate?.ToString("MMM")</small>
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold">@item.Title</h5>
+                                    <p class="small text-muted mb-2"><i class="fas fa-user-md me-2"></i>Speaker: @item.Speaker
+                                    </p>
+                                    <p class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i>Venue:
+                                        @item.Venue</p>
+
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-light text-dark border">
+                                                <i class="far fa-clock me-1"></i> @item.SeminarDate?.ToString("hh:mm tt")
+                                            </span>
+                                            @if (item.IsComputerized == true)
+                                            {
+                                                <span class="text-primary small fw-bold">Lab Session</span>
+                                            }
+                                            else
+                                            {
+                                                <a href="#" class="btn btn-sm btn-warning text-white rounded-pill px-3">Join Now</a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        else
+            {
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">Filhal koi naya seminar schedule nahi hai.</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    @* ... Baki ka Static Section (Real-time Learning) same rahega ... *@

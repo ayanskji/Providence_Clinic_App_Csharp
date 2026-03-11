@@ -1,0 +1,65 @@
+@model Providence_Clinic_App.Models.Medicine
+
+@{
+    Layout = "_AdminLayout"; 
+    ViewData["Title"] = "Add Medicine";
+    ViewData["Header"] = "Pharmacy / Add New Medicine";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+            <h4 class="fw-bold mb-4 text-dark">
+                <i class="fas fa-plus-circle text-primary me-2"></i>Medicine Entry
+            </h4>
+            
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">MEDICINE CODE</label>
+                    <input asp-for="MedCode" class="form-control border-light-subtle p-2" placeholder="Ex: MD-001" required />
+                    <span asp-validation-for="MedCode" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">MEDICINE NAME</label>
+                    <input asp-for="MedName" class="form-control border-light-subtle p-2" placeholder="Enter name" required />
+                    <span asp-validation-for="MedName" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small fw-bold">CATEGORY</label>
+                        <select asp-for="Category" class="form-select border-light-subtle">
+                            <option value="Tablet">Tablet</option>
+                            <option value="Syrup">Syrup</option>
+                            <option value="Injection">Injection</option>
+                            <option value="Machine">Machine</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small fw-bold">STOCK QUANTITY</label>
+                        <input asp-for="StockQuantity" type="number" class="form-control border-light-subtle" placeholder="0" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-bold">PRICE ($)</label>
+                    <input asp-for="Price" type="text" class="form-control border-light-subtle" placeholder="0.00" />
+                </div>
+
+                <div class="d-flex gap-2 mt-2">
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm" style="border-radius:12px;">
+                        Save to Inventory
+                    </button>
+                    <a href="/Medicines/Index" class="btn btn-light w-100 border py-2 fw-bold" style="border-radius:12px;">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

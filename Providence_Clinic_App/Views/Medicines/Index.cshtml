@@ -1,0 +1,121 @@
+@model IEnumerable<Providence_Clinic_App.Models.Medicine>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Pharmacy Inventory";
+    ViewData["Header"] = "Pharmacy / Stock Management";
+}
+
+
+<div class="mb-3">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Medicine Stock List</h5>
+                <a asp-action="Create" class="btn btn-sm btn-primary fw-bold px-3">
+                    <i class="fas fa-plus me-1"></i> Add New
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light text-muted small">
+                        <tr>
+                            <th>CODE</th>
+                            <th>NAME</th>
+                            <th>CATEGORY</th>
+                            <th>STOCK</th>
+                            <th>PRICE</th>
+                            <th class="text-center">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><span class="fw-bold text-primary">@item.MedCode</span></td>
+                                    <td>@item.MedName</td>
+                                    <td><span class="badge bg-light text-dark border">@item.Category</span></td>
+                                    <td>
+                                        @if (item.StockQuantity < 10)
+                                        {
+                                            <span class="badge bg-danger-subtle text-danger">Low: @item.StockQuantity</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success-subtle text-success">@item.StockQuantity Units</span>
+                                        }
+                                    </td>
+                                    <td>$@item.Price</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a asp-action="Edit" asp-route-id="@item.MedId"
+                                                   class="btn btn-sm btn-outline-info border-0">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+
+                                            <form asp-action="Delete" asp-route-id="@item.MedId" method="post"
+                                                  onsubmit="return confirm('Kya aap waqai @item.MedName ko delete karna chahte hain?');"
+                                                  class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-outline-danger border-0">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="fas fa-box-open d-block mb-2 fs-2"></i>
+                                    No medicines found in inventory.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-primary text-white mb-4 position-relative overflow-hidden">
+            <h6 class="small fw-bold mb-1">Total Items</h6>
+            <h2 class="fw-bold mb-0">@(Model?.Count() ?? 0)</h2>
+            <i class="fas fa-pills position-absolute end-0 bottom-0 m-3 fs-1 opacity-25"></i>
+        </div>
+
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+            <h5 class="fw-bold mb-3 small">Inventory Reports</h5>
+            <div class="d-grid gap-2">
+                <button class="btn btn-light btn-sm text-start"><i class="fas fa-file-pdf me-2 text-danger"></i> Export
+                    PDF</button>
+                    <button class="btn btn-light btn-sm text-start"><i class="fas fa-file-excel me-2 text-success"></i>
+                        Export Excel</button>
+                    </div>
+                </div>
+            </div>
+        </div>

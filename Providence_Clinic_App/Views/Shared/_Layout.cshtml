@@ -1,0 +1,219 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Providence Clinic - @ViewData["Title"]</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+                    :root {
+                        --primary-gradient: linear-gradient(135deg, #0d6efd 0%, #002d72 100%);
+                        --glass-bg: rgba(255, 255, 255, 0.95);
+                    }
+
+                    body {
+                        font-family: 'Plus Jakarta Sans', sans-serif;
+                        background-color: #f4f7fe;
+                        color: #2d3748;
+                    }
+
+                    .announcement-bar {
+                        background: #002d72;
+                        color: white;
+                        padding: 10px 0;
+                        font-size: 0.85rem;
+                        font-weight: 500;
+                    }
+
+                    .navbar {
+                        background: var(--glass-bg) !important;
+                        backdrop-filter: blur(10px);
+                        padding: 15px 0;
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+                    }
+
+                    .nav-link {
+                        color: #4a5568 !important;
+                        font-weight: 600;
+                        transition: 0.3s;
+                    }
+
+                    .nav-link:hover {
+                        color: #0d6efd !important;
+                    }
+
+                    footer {
+                        background: #1a202c;
+                        color: #a0aec0;
+                        padding: 60px 0 20px;
+                        margin-top: 50px;
+                    }
+
+                    .footer-link {
+                        color: #a0aec0;
+                        text-decoration: none;
+                        transition: 0.3s;
+                        display: block;
+                        margin-bottom: 10px;
+                    }
+
+                    .footer-link:hover {
+                        color: white;
+                        padding-left: 5px;
+                    }
+
+                    .footer-heading {
+                        color: white;
+                        font-weight: 700;
+                        margin-bottom: 25px;
+                        position: relative;
+                    }
+
+                    .footer-heading::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        bottom: -8px;
+                        width: 30px;
+                        height: 2px;
+                        background: #0d6efd;
+                    }
+
+                    .footer-bottom {
+                        border-top: 1px solid #2d3748;
+                        margin-top: 40px;
+                        padding-top: 20px;
+                    }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement-bar text-center">
+        <marquee style="width: 80%;">
+            <i class="fas fa-bullhorn me-2"></i> Latest Updates: New ECG Machines Installed | Seminar on "Modern Lab
+            Ethics" | Quality Healthcare for Everyone
+        </marquee>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="fas fa-hand-holding-medical fa-2x text-primary me-2"></i>
+                <span class="fw-bold text-dark">PROVIDENCE <span class="text-primary">CLINIC</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/Home/Scientific">Scientific</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/Home/Medical">Medical</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/Home/Education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/Home/ContactUs">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/Home/AboutUs">About</a></li>
+
+                    @if (!string.IsNullOrEmpty(userName))
+                    {
+                        <li class="nav-item dropdown ms-lg-3">
+                            <a class="nav-link dropdown-toggle btn btn-light rounded-pill px-3 shadow-sm" href="#"
+                                   data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle text-primary"></i> Hello, @userName
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+                                <li>
+                                    <a class="dropdown-item text-danger" href="/Account/Logout">
+                                        <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item ms-lg-2"><a class="nav-link px-3 text-primary fw-bold"
+                                                            href="/Account/Login">Sign In</a></li>
+                            <li class="nav-item ms-lg-2"><a class="btn btn-primary rounded-pill px-4 shadow-sm"
+                                                                href="/Account/Register">Sign Up</a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container mt-4 min-vh-100">
+                @RenderBody()
+            </div>
+
+            <footer>
+                <div class="container">
+                    <div class="row gy-4">
+                        <div class="col-lg-4 col-md-6">
+                            <h5 class="footer-heading">Providence Clinic</h5>
+                            <p class="small">Leading the way in medical excellence and digital diagnostics. Humara maqsad hai
+                                aapki behtar sehat aur computerized accuracy.</p>
+                                <div class="d-flex gap-3 mt-4">
+                                    <a href="#" class="text-white opacity-50"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#" class="text-white opacity-50"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" class="text-white opacity-50"><i class="fab fa-twitter"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6">
+                                <h5 class="footer-heading">Quick Navigation</h5>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <a href="/" class="footer-link small">Home</a>
+                                        <a href="/Home/Scientific" class="footer-link small">Scientific</a>
+                                        <a href="/Home/Medical" class="footer-link small">Medical</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="/Home/Education" class="footer-link small">Education</a>
+                                        <a href="/Home/ContactUs" class="footer-link small">Contact Us</a>
+                                        <a href="/Home/AboutUs" class="footer-link small">About Us</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-12">
+                                <h5 class="footer-heading">Emergency Support</h5>
+                                <p class="small mb-2"><i class="fas fa-phone-alt text-primary me-2"></i> +92 300 1234567</p>
+                                <p class="small mb-2"><i class="fas fa-envelope text-primary me-2"></i> support@providence.com</p>
+                                <p class="small"><i class="fas fa-map-marker-alt text-primary me-2"></i> DHA Phase 6, Karachi,
+                                    Pakistan</p>
+                                </div>
+                            </div>
+
+                            <div class="footer-bottom text-center">
+                                <p class="small mb-0">&copy; 2026 Providence Clinic & Lab Solutions. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+
+                    
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+                    @await RenderSectionAsync("Scripts", required: false)
+
+                </body>
+
+            </html>

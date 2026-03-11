@@ -1,0 +1,20 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace Providence_Clinic_App.Models
+{
+    public class Order
+    {
+        public int OrderId { get; set; }
+
+        
+        public string? UserName { get; set; }
+
+        public DateTime OrderDate { get; set; }
+        public decimal TotalAmount { get; set; }
+        public string? Status { get; set; }
+
+        public virtual ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+    }
+}

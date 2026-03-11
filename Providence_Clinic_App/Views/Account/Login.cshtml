@@ -1,0 +1,152 @@
+@{
+    Layout = null; 
+}
+@model Providence_Clinic_App.Models.User
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - Providence Clinic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            color: white;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-logo {
+            font-size: 3.5rem;
+            background: -webkit-linear-gradient(#fff, #0d6efd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white !important;
+            border-radius: 12px;
+            padding: 12px 15px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: #0d6efd;
+            box-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
+        }
+
+        .form-control::placeholder { color: rgba(255,255,255,0.5); }
+
+        .btn-signin {
+            background: linear-gradient(to right, #0d6efd, #00d2ff);
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            margin-top: 10px;
+        }
+
+        .btn-signin:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .glass-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; opacity: 0.9; }
+        
+        .toggle-link { color: #00d2ff; text-decoration: none; transition: 0.3s; }
+        .toggle-link:hover { color: #fff; text-shadow: 0 0 10px #00d2ff; }
+
+        .input-group-text {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white !important;
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+        }
+        
+        .form-control.border-start-0 {
+            border-radius: 0 12px 12px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <i class="fas fa-hand-holding-medical brand-logo"></i>
+            <h2 class="fw-bold m-0 text-uppercase">Providence</h2>
+            <p class="small opacity-75">Sign In to continue</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 small border-0 bg-danger text-white mb-4 animate__animated animate__shakeX">
+                <i class="fas fa-exclamation-circle me-2"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Verify" asp-controller="Account" method="post">
+            <div class="mb-3">
+                <label class="glass-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control border-start-0" name="Username" placeholder="Enter username" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="glass-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control border-start-0" name="Password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-signin mb-4 shadow-lg">Sign In</button>
+
+            <div class="text-center">
+                <p class="small mb-2">New to Providence? 
+                    <a asp-action="Register" class="toggle-link fw-bold">Sign Up Now</a>
+                </p>
+                <a href="/" class="text-white-50 text-decoration-none small opacity-75 hover-link">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Patient Portal
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

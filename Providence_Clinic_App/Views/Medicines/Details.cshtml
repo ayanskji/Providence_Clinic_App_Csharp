@@ -1,0 +1,113 @@
+@model Providence_Clinic_App.Models.Medicine
+
+@{
+    ViewData["Title"] = "Order Details";
+   
+    var unitPrice = Model.Price ?? 0;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+                  
+                    <div class="col-md-6 bg-light d-flex align-items-center justify-content-center p-5">
+                        <i class="fas fa-pills fa-10x text-primary opacity-25"></i>
+                    </div>
+
+                    
+                    <div class="col-md-6 p-5">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb small">
+                                <li class="breadcrumb-item"><a href="@Url.Action("Shop")">Pharmacy</a></li>
+                                <li class="breadcrumb-item active">@Model.Category</li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="fw-bold text-dark mb-2">@Model.MedName</h1>
+                        <p class="text-muted mb-4">Product Code: <span class="fw-bold">@Model.MedCode</span></p>
+
+                        <div class="d-flex align-items-center mb-1">
+                            <h4 class="text-muted mb-0 me-2" style="font-size: 1rem;">Unit Price:</h4>
+                            <h4 class="text-dark fw-bold mb-0">Rs. @unitPrice</h4>
+                        </div>
+                        <div class="mb-4">
+                            <span class="badge bg-info-subtle text-info">In Stock: @Model.StockQuantity</span>
+                        </div>
+
+                        <hr class="opacity-10 mb-4">
+
+                       
+                        <form asp-action="PlaceOrder" method="post" id="orderForm">
+                            <input type="hidden" name="medId" value="@Model.MedId" />
+                            
+                            <input type="hidden" id="unitPrice" value="@unitPrice" />
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-muted small">SELECT QUANTITY</label>
+                                <div class="input-group mb-3" style="width: 160px;">
+                                    <button class="btn btn-outline-secondary border-2" type="button" onclick="changeQty(-1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" name="qty" id="qtyInput" 
+                                           class="form-control text-center fw-bold border-2" 
+                                           value="1" min="1" max="@Model.StockQuantity" readonly>
+                                    <button class="btn btn-outline-secondary border-2" type="button" onclick="changeQty(1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            
+                            <div class="bg-light p-3 rounded-3 mb-4 d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-muted">Total Payable:</span>
+                                <span class="fs-4 fw-bold text-success" id="totalAmountDisplay">$ @unitPrice</span>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                <button type="submit" class="btn btn-warning btn-lg rounded-pill fw-bold shadow-sm py-3 text-dark">
+                                    <i class="fas fa-bolt me-2"></i> Confirm & Place Order
+                                </button>
+                                <a href="@Url.Action("Shop")" class="btn btn-light btn-lg rounded-pill py-3">
+                                    <i class="fas fa-arrow-left me-2"></i> Back to Shop
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function changeQty(change) {
+            const input = document.getElementById('qtyInput');
+            const unitPrice = parseFloat(document.getElementById('unitPrice').value);
+            const totalDisplay = document.getElementById('totalAmountDisplay');
+            
+            let currentVal = parseInt(input.value);
+            const maxVal = parseInt(input.getAttribute('max'));
+            
+            let newVal = currentVal + change;
+            
+            if (newVal >= 1 && newVal <= maxVal) {
+                input.value = newVal;
+                
+                
+                let total = (newVal * unitPrice).toFixed(2);
+                
+                
+                totalDisplay.innerHTML = "$ " + total;
+                
+               
+                totalDisplay.classList.add('animate__animated', 'animate__pulse');
+                setTimeout(() => {
+                    totalDisplay.classList.remove('animate__animated', 'animate__pulse');
+                }, 500);
+            }
+        }
+    </script>
+}

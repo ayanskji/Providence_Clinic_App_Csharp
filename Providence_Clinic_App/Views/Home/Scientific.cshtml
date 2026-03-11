@@ -1,0 +1,110 @@
+﻿@model IEnumerable<Providence_Clinic_App.Models.Apparatus>
+
+@{
+    ViewData["Title"] = "Scientific Apparatus - Providence Clinic";
+}
+
+<section class="bg-primary text-white py-5 shadow-sm" style="background: linear-gradient(45deg, #0d6efd, #0b5ed7);">
+    <div class="container text-center py-4">
+        <h1 class="display-4 fw-bold animate__animated animate__fadeIn">Scientific Apparatus</h1>
+        <p class="lead opacity-75">Advanced diagnostics with precision monitoring & real-time tracking.</p>
+    </div>
+</section>
+
+<div class="container mt-n4">
+    <div class="card border-0 shadow-lg p-3 rounded-pill">
+        <div class="row align-items-center px-3">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0"><i
+                        class="fas fa-search text-muted"></i></span>
+                        <input type="text" id="apparatusSearch" class="form-control border-0 shadow-none"
+                               placeholder="Search apparatus by code or name...">
+                    </div>
+                </div>
+                <div class="col-md-4 text-end d-none d-md-block">
+                    <span class="badge bg-primary-subtle text-primary p-2 px-3 rounded-pill">Total Items:
+                        @Model.Count()</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="container py-5">
+            <div class="row g-4" id="apparatusContainer">
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-4 apparatus-item">
+                            <div class="card h-100 border-0 shadow-sm apparatus-card">
+                                
+                                <div class="position-relative overflow-hidden">
+                                    
+                                    <img src="https://loremflickr.com/800/600/science,laboratory,medical?lock=@item.AppId"
+                                         class="card-img-top" alt="Scientific Apparatus" style="height: 220px; object-fit: cover;">
+
+                                    <span
+                                        class="position-absolute top-0 end-0 bg-primary text-white px-3 py-1 m-3 rounded-pill small shadow-sm">
+                                        Code: @item.AppCode
+                                    </span>
+                                </div>
+                                <div class="card-body p-4">
+                                    
+                                    <h5 class="fw-bold apparatus-name">@item.Name</h5>
+
+                                    <p class="text-muted small">Scientific equipment verified for laboratory use in Providence Clinic.
+                                    </p>
+
+                                    <ul class="list-unstyled small mb-4">
+                                        <li>
+                                            <i class="fas fa-info-circle text-primary me-2"></i>Status:
+                                            @if (item.Status?.ToLower() == "active" || item.Status?.ToLower() == "available")
+                                            {
+                                                <span class="badge bg-success-subtle text-success rounded-pill px-3">@item.Status</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger-subtle text-danger rounded-pill px-3">@item.Status</span>
+                                            }
+                                        </li>
+                                        <li class="mt-2 text-muted">
+                                            <i class="fas fa-fingerprint text-primary me-2"></i>ID: #@item.AppId
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-outline-primary w-100 rounded-pill">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <div class="alert alert-light border shadow-sm rounded-4">
+                            <i class="fas fa-box-open fs-1 text-muted mb-3"></i>
+                            <p class="text-muted">Filhal koi apparatus inventory mein nahi hai.</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <script>
+            
+            document.getElementById('apparatusSearch').addEventListener('keyup', function () {
+                let searchValue = this.value.toLowerCase();
+                let items = document.querySelectorAll('.apparatus-item');
+
+                items.forEach(function (item) {
+                    let name = item.querySelector('.apparatus-name').innerText.toLowerCase();
+                    let code = item.querySelector('.small').innerText.toLowerCase();
+
+                    if (name.includes(searchValue) || code.includes(searchValue)) {
+                        item.style.display = "block";
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+            });
+        </script>
